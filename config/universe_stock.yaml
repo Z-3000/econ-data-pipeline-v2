@@ -1,0 +1,520 @@
+version: 2
+description: "v2 stock universe seeded from /home/raspi16/01_project/econ/01_scripts/config.py on 2026-04-14."
+source_policy: "Use yfinance as the source of truth for new v2 pulls. Existing v1 CSV and InfluxDB data are reference-only."
+default_source: yfinance
+default_interval: 1d
+symbols:
+  - symbol: "^KS11"
+    ticker: "^KS11"
+    name: "코스피"
+    market: KR
+    exchange: INDEX
+    asset_type: index
+    currency: KRW
+    status: active
+  - symbol: "^KQ11"
+    ticker: "^KQ11"
+    name: "코스닥"
+    market: KR
+    exchange: INDEX
+    asset_type: index
+    currency: KRW
+    status: active
+  - symbol: "069500.KS"
+    ticker: "069500.KS"
+    name: "KODEX200"
+    market: KR
+    exchange: KRX
+    asset_type: etf
+    currency: KRW
+    status: active
+  - symbol: "229200.KS"
+    ticker: "229200.KS"
+    name: "KODEX 코스닥150"
+    market: KR
+    exchange: KRX
+    asset_type: etf
+    currency: KRW
+    status: active
+  - symbol: "360750.KS"
+    ticker: "360750.KS"
+    name: "TIGER 미국S&P500"
+    market: KR
+    exchange: KRX
+    asset_type: etf
+    currency: KRW
+    status: active
+  - symbol: "133690.KS"
+    ticker: "133690.KS"
+    name: "TIGER 미국나스닥100"
+    market: KR
+    exchange: KRX
+    asset_type: etf
+    currency: KRW
+    status: active
+  - symbol: "227560.KS"
+    ticker: "227560.KS"
+    name: "KODEX 배당가치"
+    market: KR
+    exchange: KRX
+    asset_type: etf
+    currency: KRW
+    status: active
+  - symbol: "269370.KS"
+    ticker: "269370.KS"
+    name: "TIGER 코리아배당다우존스"
+    market: KR
+    exchange: KRX
+    asset_type: etf
+    currency: KRW
+    status: active
+  - symbol: "114260.KS"
+    ticker: "114260.KS"
+    name: "KODEX 국고채3년"
+    market: KR
+    exchange: KRX
+    asset_type: bond_etf
+    currency: KRW
+    status: active
+  - symbol: "132030.KS"
+    ticker: "132030.KS"
+    name: "KODEX 골드선물(H)"
+    market: KR
+    exchange: KRX
+    asset_type: commodity
+    currency: KRW
+    status: active
+  - symbol: "005930.KS"
+    ticker: "005930.KS"
+    name: "삼성전자"
+    market: KR
+    exchange: KRX
+    asset_type: stock
+    currency: KRW
+    status: active
+  - symbol: "000660.KS"
+    ticker: "000660.KS"
+    name: "SK하이닉스"
+    market: KR
+    exchange: KRX
+    asset_type: stock
+    currency: KRW
+    status: active
+  - symbol: "373220.KS"
+    ticker: "373220.KS"
+    name: "LG에너지솔루션"
+    market: KR
+    exchange: KRX
+    asset_type: stock
+    currency: KRW
+    status: active
+  - symbol: "207940.KS"
+    ticker: "207940.KS"
+    name: "삼성바이오로직스"
+    market: KR
+    exchange: KRX
+    asset_type: stock
+    currency: KRW
+    status: active
+  - symbol: "005380.KS"
+    ticker: "005380.KS"
+    name: "현대차"
+    market: KR
+    exchange: KRX
+    asset_type: stock
+    currency: KRW
+    status: active
+  - symbol: "105560.KS"
+    ticker: "105560.KS"
+    name: "KB금융"
+    market: KR
+    exchange: KRX
+    asset_type: stock
+    currency: KRW
+    status: active
+  - symbol: "005490.KS"
+    ticker: "005490.KS"
+    name: "POSCO홀딩스"
+    market: KR
+    exchange: KRX
+    asset_type: stock
+    currency: KRW
+    status: active
+  - symbol: "035420.KS"
+    ticker: "035420.KS"
+    name: "NAVER"
+    market: KR
+    exchange: KRX
+    asset_type: stock
+    currency: KRW
+    status: active
+  - symbol: "352820.KS"
+    ticker: "352820.KS"
+    name: "HYBE"
+    market: KR
+    exchange: KRX
+    asset_type: stock
+    currency: KRW
+    status: active
+  - symbol: "041510.KS"
+    ticker: "041510.KS"
+    name: "SM"
+    market: KR
+    exchange: KRX
+    asset_type: stock
+    currency: KRW
+    status: active
+  - symbol: "035900.KS"
+    ticker: "035900.KS"
+    name: "JYP Ent."
+    market: KR
+    exchange: KRX
+    asset_type: stock
+    currency: KRW
+    status: active
+  - symbol: "259960.KS"
+    ticker: "259960.KS"
+    name: "크래프톤"
+    market: KR
+    exchange: KRX
+    asset_type: stock
+    currency: KRW
+    status: active
+  - symbol: "036570.KS"
+    ticker: "036570.KS"
+    name: "엔씨소프트"
+    market: KR
+    exchange: KRX
+    asset_type: stock
+    currency: KRW
+    status: active
+  - symbol: "035760.KS"
+    ticker: "035760.KS"
+    name: "CJ ENM"
+    market: KR
+    exchange: KRX
+    asset_type: stock
+    currency: KRW
+    status: active
+  - symbol: "079160.KS"
+    ticker: "079160.KS"
+    name: "CGV"
+    market: KR
+    exchange: KRX
+    asset_type: stock
+    currency: KRW
+    status: active
+  - symbol: "035720.KS"
+    ticker: "035720.KS"
+    name: "카카오"
+    market: KR
+    exchange: KRX
+    asset_type: stock
+    currency: KRW
+    status: active
+  - symbol: "^GSPC"
+    ticker: "^GSPC"
+    name: "S&P500"
+    market: US
+    exchange: INDEX
+    asset_type: index
+    currency: USD
+    status: active
+  - symbol: "^IXIC"
+    ticker: "^IXIC"
+    name: "나스닥"
+    market: US
+    exchange: INDEX
+    asset_type: index
+    currency: USD
+    status: active
+  - symbol: "^VIX"
+    ticker: "^VIX"
+    name: "VIX"
+    market: US
+    exchange: INDEX
+    asset_type: index
+    currency: USD
+    status: active
+  - symbol: "QQQ"
+    ticker: "QQQ"
+    name: "QQQ"
+    market: US
+    exchange: NASDAQ
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "QLD"
+    ticker: "QLD"
+    name: "QLD (2x)"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "TQQQ"
+    ticker: "TQQQ"
+    name: "TQQQ (3x)"
+    market: US
+    exchange: NASDAQ
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "SPY"
+    ticker: "SPY"
+    name: "SPY"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "VOO"
+    ticker: "VOO"
+    name: "VOO"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "IVV"
+    ticker: "IVV"
+    name: "IVV"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "SSO"
+    ticker: "SSO"
+    name: "SSO (2x)"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "UPRO"
+    ticker: "UPRO"
+    name: "UPRO (3x)"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "SPLG"
+    ticker: "SPLG"
+    name: "SPLG"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "DIA"
+    ticker: "DIA"
+    name: "DIA"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "SCHD"
+    ticker: "SCHD"
+    name: "SCHD"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "DGRO"
+    ticker: "DGRO"
+    name: "DGRO"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "SPHD"
+    ticker: "SPHD"
+    name: "SPHD"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "JEPI"
+    ticker: "JEPI"
+    name: "JEPI"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "NUSI"
+    ticker: "NUSI"
+    name: "NUSI"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "MAIN"
+    ticker: "MAIN"
+    name: "MAIN"
+    market: US
+    exchange: NYSE
+    asset_type: stock
+    currency: USD
+    status: active
+  - symbol: "GAIN"
+    ticker: "GAIN"
+    name: "GAIN"
+    market: US
+    exchange: NASDAQ
+    asset_type: stock
+    currency: USD
+    status: active
+  - symbol: "QYLD"
+    ticker: "QYLD"
+    name: "QYLD"
+    market: US
+    exchange: NASDAQ
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "XYLD"
+    ticker: "XYLD"
+    name: "XYLD"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "RYLD"
+    ticker: "RYLD"
+    name: "RYLD"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "SOXL"
+    ticker: "SOXL"
+    name: "SOXL (3x)"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "TECL"
+    ticker: "TECL"
+    name: "TECL (3x)"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "VTI"
+    ticker: "VTI"
+    name: "VTI"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "VT"
+    ticker: "VT"
+    name: "VT"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "VEA"
+    ticker: "VEA"
+    name: "VEA"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "EFA"
+    ticker: "EFA"
+    name: "EFA"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "SPDW"
+    ticker: "SPDW"
+    name: "SPDW"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "ITOT"
+    ticker: "ITOT"
+    name: "ITOT"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "SQQQ"
+    ticker: "SQQQ"
+    name: "SQQQ (-3x)"
+    market: US
+    exchange: NASDAQ
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "QID"
+    ticker: "QID"
+    name: "QID (-2x)"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "PSQ"
+    ticker: "PSQ"
+    name: "PSQ (-1x)"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "CWEB"
+    ticker: "CWEB"
+    name: "CWEB (2x)"
+    market: US
+    exchange: UNKNOWN
+    asset_type: etf
+    currency: USD
+    status: active
+  - symbol: "TLT"
+    ticker: "TLT"
+    name: "TLT"
+    market: US
+    exchange: NASDAQ
+    asset_type: bond_etf
+    currency: USD
+    status: active
+  - symbol: "GLD"
+    ticker: "GLD"
+    name: "GLD"
+    market: US
+    exchange: UNKNOWN
+    asset_type: commodity
+    currency: USD
+    status: active
+  - symbol: "453530.KS"
+    ticker: "453530.KS"
+    name: "KODEX 미국S&P500커버드콜OTM"
+    market: KR
+    exchange: KRX
+    asset_type: etf
+    currency: KRW
+    status: inactive
+    inactive_reason: "yfinance unavailable in existing v1 config comment; kept for audit but excluded from v2 active coverage."
+

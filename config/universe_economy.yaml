@@ -1,0 +1,131 @@
+version: 2
+description: "v2 economy universe. Existing v1 data is reference-only."
+indicators:
+  - indicator_id: GDP
+    indicator_name: "미국 GDP"
+    source: FRED
+    country: US
+    frequency: Q
+    unit: billion_usd_saar
+    series_id: GDP
+    status: active
+  - indicator_id: CPIAUCSL
+    indicator_name: "미국 CPI"
+    source: FRED
+    country: US
+    frequency: M
+    unit: index_1982_1984_100
+    series_id: CPIAUCSL
+    status: active
+  - indicator_id: UNRATE
+    indicator_name: "미국 실업률"
+    source: FRED
+    country: US
+    frequency: M
+    unit: percent
+    series_id: UNRATE
+    status: active
+  - indicator_id: PAYEMS
+    indicator_name: "미국 비농업 고용자수"
+    source: FRED
+    country: US
+    frequency: M
+    unit: thousands_persons
+    series_id: PAYEMS
+    status: active
+  - indicator_id: DFF
+    indicator_name: "연방기금금리"
+    source: FRED
+    country: US
+    frequency: D
+    unit: percent
+    series_id: DFF
+    status: active
+  - indicator_id: DGS10
+    indicator_name: "미국 10년 국채금리"
+    source: FRED
+    country: US
+    frequency: D
+    unit: percent
+    series_id: DGS10
+    status: active
+  - indicator_id: VIXCLS
+    indicator_name: "VIX"
+    source: FRED
+    country: US
+    frequency: D
+    unit: index
+    series_id: VIXCLS
+    status: active
+  - indicator_id: INDPRO
+    indicator_name: "미국 산업생산지수"
+    source: FRED
+    country: US
+    frequency: M
+    unit: index_2017_100
+    series_id: INDPRO
+    status: active
+  - indicator_id: MANEMP
+    indicator_name: "미국 제조업 고용자수"
+    source: FRED
+    country: US
+    frequency: M
+    unit: thousands_persons
+    series_id: MANEMP
+    status: active
+  - indicator_id: DEXKOUS
+    indicator_name: "USD/KRW 환율"
+    source: FRED
+    country: US
+    frequency: D
+    unit: krw_per_usd
+    series_id: DEXKOUS
+    status: active
+  - indicator_id: "ECOS:901Y009:0:M"
+    indicator_name: "한국 소비자물가지수"
+    source: ECOS
+    country: KR
+    frequency: M
+    unit: index
+    stat_code: "901Y009"
+    item_code: "0"
+    cycle: M
+    status: active
+  - indicator_id: "ECOS:901Y010:00:M"
+    indicator_name: "한국 CPI 특수분류"
+    source: ECOS
+    country: KR
+    frequency: M
+    unit: index
+    stat_code: "901Y010"
+    item_code: "00"
+    cycle: M
+    status: active
+  - indicator_id: "ECOS:200Y102:10111:Q"
+    indicator_name: "한국 GDP 성장률(실질, 계절조정, 전기비)"
+    source: ECOS
+    country: KR
+    frequency: Q
+    unit: percent
+    stat_code: "200Y102"
+    item_code: "10111"
+    cycle: Q
+    status: active
+  - indicator_id: "CL=F"
+    indicator_name: "WTI crude oil futures"
+    source: yfinance
+    country: GLOBAL
+    frequency: D
+    unit: usd_per_barrel
+    ticker: "CL=F"
+    value_field: close
+    status: active
+  - indicator_id: "GC=F"
+    indicator_name: "Gold futures"
+    source: yfinance
+    country: GLOBAL
+    frequency: D
+    unit: usd_per_troy_oz
+    ticker: "GC=F"
+    value_field: close
+    status: active

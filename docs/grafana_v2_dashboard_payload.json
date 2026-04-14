@@ -1,0 +1,143 @@
+{
+  "dashboard": {
+    "uid": "econ-v2-overview",
+    "title": "Econ v2 Backfill and Live Overview",
+    "tags": ["econ-v2", "influxdb", "backfill", "live"],
+    "timezone": "Asia/Seoul",
+    "schemaVersion": 41,
+    "version": 1,
+    "refresh": "5m",
+    "time": {
+      "from": "now-1y",
+      "to": "now"
+    },
+    "templating": {
+      "list": [
+        {
+          "name": "bucket",
+          "type": "custom",
+          "label": "Bucket",
+          "query": "econ_market_v2_backfill,econ_market_v2_live",
+          "current": {
+            "text": "econ_market_v2_backfill",
+            "value": "econ_market_v2_backfill"
+          },
+          "options": [
+            {
+              "selected": true,
+              "text": "econ_market_v2_backfill",
+              "value": "econ_market_v2_backfill"
+            },
+            {
+              "selected": false,
+              "text": "econ_market_v2_live",
+              "value": "econ_market_v2_live"
+            }
+          ]
+        }
+      ]
+    },
+    "panels": [
+      {
+        "id": 1,
+        "title": "Stock Close",
+        "type": "timeseries",
+        "datasource": {"type": "influxdb", "uid": "cfhgctx1dg8hsf"},
+        "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {"type": "influxdb", "uid": "cfhgctx1dg8hsf"},
+            "query": "from(bucket: \"${bucket}\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"daily_bars\")\n  |> filter(fn: (r) => r._field == \"close\")\n  |> filter(fn: (r) => r.symbol == \"^KS11\" or r.symbol == \"^GSPC\" or r.symbol == \"005930.KS\" or r.symbol == \"QQQ\")\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> yield(name: \"close\")"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 0, "showPoints": "never"},
+            "color": {"mode": "palette-classic"}
+          },
+          "overrides": []
+        },
+        "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi"}}
+      },
+      {
+        "id": 2,
+        "title": "Economy Indicators",
+        "type": "timeseries",
+        "datasource": {"type": "influxdb", "uid": "cfhgctx1dg8hsf"},
+        "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {"type": "influxdb", "uid": "cfhgctx1dg8hsf"},
+            "query": "from(bucket: \"${bucket}\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"economic_indicators\")\n  |> filter(fn: (r) => r._field == \"value\")\n  |> filter(fn: (r) => r.indicator_id == \"DGS10\" or r.indicator_id == \"DEXKOUS\" or r.indicator_id == \"VIXCLS\" or r.indicator_id == \"ECOS:200Y102:10111:Q\")\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> yield(name: \"value\")"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 0, "showPoints": "never"},
+            "color": {"mode": "palette-classic"}
+          },
+          "overrides": []
+        },
+        "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi"}}
+      },
+      {
+        "id": 3,
+        "title": "Stock Latest Count",
+        "type": "stat",
+        "datasource": {"type": "influxdb", "uid": "cfhgctx1dg8hsf"},
+        "gridPos": {"x": 0, "y": 8, "w": 6, "h": 4},
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {"type": "influxdb", "uid": "cfhgctx1dg8hsf"},
+            "query": "from(bucket: \"${bucket}\")\n  |> range(start: -30d)\n  |> filter(fn: (r) => r._measurement == \"daily_bars\")\n  |> filter(fn: (r) => r._field == \"close\")\n  |> group(columns: [\"symbol\"])\n  |> last()\n  |> group()\n  |> count(column: \"_value\")"
+          }
+        ],
+        "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []},
+        "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}}
+      },
+      {
+        "id": 4,
+        "title": "Economy Latest Count",
+        "type": "stat",
+        "datasource": {"type": "influxdb", "uid": "cfhgctx1dg8hsf"},
+        "gridPos": {"x": 6, "y": 8, "w": 6, "h": 4},
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {"type": "influxdb", "uid": "cfhgctx1dg8hsf"},
+            "query": "from(bucket: \"${bucket}\")\n  |> range(start: -90d)\n  |> filter(fn: (r) => r._measurement == \"economic_indicators\")\n  |> filter(fn: (r) => r._field == \"value\")\n  |> group(columns: [\"indicator_id\"])\n  |> last()\n  |> group()\n  |> count(column: \"_value\")"
+          }
+        ],
+        "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []},
+        "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}}
+      },
+      {
+        "id": 5,
+        "title": "News Count",
+        "type": "timeseries",
+        "datasource": {"type": "influxdb", "uid": "cfhgctx1dg8hsf"},
+        "gridPos": {"x": 12, "y": 8, "w": 12, "h": 6},
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {"type": "influxdb", "uid": "cfhgctx1dg8hsf"},
+            "query": "from(bucket: \"${bucket}\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"news\")\n  |> filter(fn: (r) => r._field == \"count\")\n  |> aggregateWindow(every: 1d, fn: sum, createEmpty: false)\n  |> yield(name: \"news_count\")"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "custom": {"drawStyle": "bars", "lineWidth": 1, "fillOpacity": 60, "showPoints": "never"},
+            "color": {"mode": "palette-classic"}
+          },
+          "overrides": []
+        },
+        "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi"}}
+      }
+    ]
+  },
+  "folderUid": "",
+  "overwrite": true
+}

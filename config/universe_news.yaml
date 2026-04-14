@@ -1,0 +1,19 @@
+version: 1
+description: "v2 news keyword universe seeded from /home/raspi16/01_project/econ/01_scripts/config.py on 2026-04-14. Existing v1 news CSV is reference-only."
+source_policy: "Use the Naver Search API for new v2 pulls. Existing v1 CSV and InfluxDB data are reference-only."
+default_source: NAVER
+default_display: 5
+default_sort: sim
+keywords:
+  - keyword_id: economy
+    keyword: "경제"
+    status: active
+  - keyword_id: real_estate
+    keyword: "부동산"
+    status: active
+  - keyword_id: semiconductor
+    keyword: "반도체"
+    status: active
+  - keyword_id: kospi
+    keyword: "코스피"
+    status: active

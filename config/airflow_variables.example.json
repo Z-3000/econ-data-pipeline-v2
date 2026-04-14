@@ -1,0 +1,8 @@
+{
+  "ECON_V2_START_DATE": "2010-01-01",
+  "ECON_V2_BACKFILL_BUCKET": "econ_market_v2_backfill",
+  "ECON_V2_LIVE_BUCKET": "econ_market_v2_live",
+  "ECON_V2_TIMEZONE": "Asia/Seoul",
+  "ECON_V2_DQ_STRICT": "true"
+}
+
